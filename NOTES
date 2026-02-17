@@ -1,2 +1,20 @@
+CONTENTS
+    1. Demo - baseline
+    2. Theory
+        1. Authentication - domain language
+        2. Filter - HTTP building block
+        3. AuthenticationProvider - to authenticate
+        4. Configurer - navigate spring security
+        5. Spring Boot Auto-Configuration
 
+DEMO - BASELINE
 
+AUTHENTICATION - DOMAIN LANGUAGE
+
+FILTER - HTTP BUILDING BLOCK
+
+AUTHENTICATION PROVIDER - TO AUTHENTICATE
+
+CONFIGURER - NAVIGATE SPRING SECURITY
+
+SPRING BOOT AUTO-CONFIGURATION
