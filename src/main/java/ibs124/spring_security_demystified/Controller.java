@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
-public class WebController {
+public class Controller {
 
     @GetMapping(URL_PUBLIC)
     public String publicPage() {
