@@ -1,9 +1,15 @@
 package ibs124.spring_security_demystified;
 
+import static ibs124.spring_security_demystified.Constant.*;
+import static org.springframework.security.config.Customizer.withDefaults;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -12,8 +18,21 @@ public class Config {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) {
-        return httpSecurity.build();
+        return httpSecurity
+                .authorizeHttpRequests(x -> x
+                        .requestMatchers(URL_PUBLIC).permitAll()
+                        .anyRequest().authenticated())
+                .formLogin(withDefaults())
+                .build();
+    }
 
+    @Bean
+    UserDetailsService userDetailsService() {
+        return new InMemoryUserDetailsManager(
+                User
+                        .withUsername(USERNAME_USER)
+                        .password(PASSWORD)
+                        .authorities(ROLE_USER)
+                        .build());
     }
 }
-
