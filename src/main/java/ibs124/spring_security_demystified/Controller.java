@@ -16,7 +16,7 @@ public class Controller {
 
     @GetMapping(URL_PRIVATE)
     public String privatePage(Authentication auth) {
-        return BODY_PRIVATE + auth.getName();
+        return BODY_PRIVATE + AppUtils.getName(auth);
     }
 
 }
