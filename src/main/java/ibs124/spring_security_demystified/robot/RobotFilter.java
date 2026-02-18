@@ -3,6 +3,7 @@ package ibs124.spring_security_demystified.robot;
 import static ibs124.spring_security_demystified.robot.RobotConstant.*;
 
 import java.io.IOException;
+import java.util.Collections;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContext;
@@ -23,6 +24,12 @@ public class RobotFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
+        // 0. Filter responsibility decision
+        if (!this.isResponsibleFor(request)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         // 1. Authentiaction decision
         var password = request.getHeader(ROBOT_HEADER);
 
@@ -35,6 +42,12 @@ public class RobotFilter extends OncePerRequestFilter {
 
         // 2. Call the filter chain
         filterChain.doFilter(request, response);
+    }
+
+    private boolean isResponsibleFor(HttpServletRequest request) {
+        return Collections
+                .list(request.getHeaderNames())
+                .contains(ROBOT_HEADER);
     }
 
     private void denyAuthentication(HttpServletResponse response) throws IOException {
