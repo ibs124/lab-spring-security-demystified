@@ -9,6 +9,12 @@ CONTENTS
 
 DEMO - BASELINE
 
+    OAUTH2 SETUP
+        - Obtain oauth2 credentials (client_id, client_secret) from google
+        - Configure the credentials in application .properties or .yml
+        - Add "spring-boot-starter-security-oauth2-client"
+        - Enable the Spring Security DSL by calling #oauth2Login(args...)
+
 AUTHENTICATION - DOMAIN LANGUAGE
 
 FILTER - HTTP BUILDING BLOCK
