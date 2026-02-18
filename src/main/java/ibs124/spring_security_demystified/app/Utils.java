@@ -1,11 +1,11 @@
-package ibs124.spring_security_demystified;
+package ibs124.spring_security_demystified.app;
 
 import java.util.Optional;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 
-public abstract class AppUtils {
+public abstract class Utils {
 
     public static String getName(Authentication auth) {
         return Optional

@@ -1,4 +1,4 @@
-package ibs124.spring_security_demystified;
+package ibs124.spring_security_demystified.app;
 
 public abstract class Constant {
 

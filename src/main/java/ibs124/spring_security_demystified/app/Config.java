@@ -1,6 +1,6 @@
-package ibs124.spring_security_demystified;
+package ibs124.spring_security_demystified.app;
 
-import static ibs124.spring_security_demystified.Constant.*;
+import static ibs124.spring_security_demystified.app.Constant.*;
 import static org.springframework.security.config.Customizer.withDefaults;
 
 import org.springframework.context.annotation.Bean;
