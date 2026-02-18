@@ -96,17 +96,23 @@ Spring Security Filters usually behave in the following manner in 3 phases
 
 ```java
 public void doFilter(
-        HttpServletRequest req, HttpServletResponse res, FilterChain ch) {
-    // 1. Before the reqyest porceeds further (e.g. authentication or rejection) ...
+        HttpServletRequest request, HttpServletResponse response, FilterChain chain) {
+    // 1. Before the reqyest porceeds further (authentication or rejection)
 
     // 2. Invoke the rest of the chain
     chain.doFilter(request, response);
 
-    // 3. Once the requst has been fully procesed (e.g. cleanup)
+    // 3. Once the requst has been fully procesed (cleanup)
     // For example the filter that celans the scurity context after the request is 
     // served so that the identity of the user is protected for the next req
 }
 ```
+
+[Chain of responsibility](https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern)
+
+Instead of looping over each filter the filter chain rather follows the chain of
+responsibility pattern where each filter either handles or paseses the request untill
+the request is served or all filters are discovered.
 
 ## Authentication Provider
 [Content](#content)
