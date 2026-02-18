@@ -6,7 +6,7 @@ public abstract class RobotConstant {
 
     public static final String ROBOT_NAME = "robot";
 
-    public static final String ROBOT_PASSWORD = "robotpwd";
+    public static final String ROBOT_PASSWORD = "beep";
 
     public static final String ROBOT_ROLE = Constant.ROLE + "ROLE_ROBOT";
 
