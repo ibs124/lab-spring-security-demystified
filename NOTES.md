@@ -64,6 +64,49 @@ Never the less using dependency injection is always the safest choise and encour
 ## Filter 
 [Content](#content)
 
+Client -- [(Filter0) - (Filter1) - (Filter2) - (Servlet)] 
+
+In the servlet architecture, or servlet containers (Tomcat, Jboss, Weblogic) we have
+the client initializing a request. The request based on the route is going to hit 
+a particular Servlet. Between the client and the servlet that is going to produce the 
+response there is a list of ordered filters called "filter chain". 
+
+The filters are used to execute commong logic between requests.
+- Side effects, logs
+- Pre processing of the request
+- Pre processing for security reasons
+
+This concept has nothing to do with Spring, but rather with Servlet architecture.
+
+Client - [Filter0 - (DelegatingFilterProxy(FilterChainProxy)) - Filter2 - Servlet] #A 
+                                |
+        SecurityFilterChain[ SecurityFilter0, ... SecurityFilterN ] #B
+
+Spring Security has a DelegatingFilterProxy that wraps a SecurityFilterChain. It is
+a filter that wraps spring flavoured filter chains of spring filters. Also it acts
+as the entry point for spring security. Usually when we use spruing security our 
+entire setup is scoped inside the DelegatingFilterProxy (#B). It is worth mentioning
+that multiple SecurityFilterChains could be configured and coexist.
+
+In both servlet and spring concepts of filter chains the requests goes through the 
+filters and then the response does the same in the opposite direction. In both 
+directions filters can be configured to execute logic.
+
+Spring Security Filters usually behave in the following manner in 3 phases
+
+```java
+public void doFilter(
+        HttpServletRequest req, HttpServletResponse res, FilterChain ch) {
+    // 1. Before the reqyest porceeds further (e.g. authentication or rejection) ...
+
+    // 2. Invoke the rest of the chain
+    chain.doFilter(request, response);
+
+    // 3. Once the requst has been fully procesed (e.g. cleanup)
+    // For example the filter that celans the scurity context after the request is 
+    // served so that the identity of the user is protected for the next req
+}
+```
 
 ## Authentication Provider
 [Content](#content)
