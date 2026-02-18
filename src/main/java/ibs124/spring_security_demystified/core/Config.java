@@ -1,6 +1,6 @@
-package ibs124.spring_security_demystified.app;
+package ibs124.spring_security_demystified.core;
 
-import static ibs124.spring_security_demystified.app.Constant.*;
+import static ibs124.spring_security_demystified.core.Constant.*;
 import static org.springframework.security.config.Customizer.withDefaults;
 
 import org.springframework.context.annotation.Bean;
@@ -12,6 +12,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import ibs124.spring_security_demystified.robot.RobotFilter;
 
 @Configuration
 @EnableWebSecurity

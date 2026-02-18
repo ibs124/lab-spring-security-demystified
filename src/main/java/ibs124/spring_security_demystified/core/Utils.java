@@ -1,4 +1,4 @@
-package ibs124.spring_security_demystified.app;
+package ibs124.spring_security_demystified.core;
 
 import java.util.Optional;
 

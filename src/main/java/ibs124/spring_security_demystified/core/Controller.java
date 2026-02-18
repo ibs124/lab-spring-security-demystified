@@ -1,8 +1,8 @@
-package ibs124.spring_security_demystified.app;
+package ibs124.spring_security_demystified.core;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import static ibs124.spring_security_demystified.app.Constant.*;
+import static ibs124.spring_security_demystified.core.Constant.*;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;

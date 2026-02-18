@@ -1,6 +1,8 @@
-package ibs124.spring_security_demystified.app;
+package ibs124.spring_security_demystified.core;
 
 public abstract class Constant {
+
+    public static final String UTF8 = "utf-8";
 
     // URLs
 
@@ -18,9 +20,11 @@ public abstract class Constant {
 
     public static final String PASSWORD = "{noop}aaa";
 
-    public static final String ROLE_ADMIN = "ADMIN";
+    public static final String ROLE = "ROLE";
 
-    public static final String ROLE_USER = "ADMIN";
+    public static final String ROLE_ADMIN = ROLE + "_ADMIN";
+
+    public static final String ROLE_USER = ROLE + "_USER";
 
     public static final String USERNAME_ADMIN = "admin";
 
