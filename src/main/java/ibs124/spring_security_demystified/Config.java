@@ -23,6 +23,7 @@ public class Config {
                         .requestMatchers(URL_PUBLIC).permitAll()
                         .anyRequest().authenticated())
                 .formLogin(withDefaults())
+                .oauth2Login(withDefaults())
                 .build();
     }
 
