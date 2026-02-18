@@ -1,0 +1,24 @@
+@index=http://localhost:8080
+@private={{index}}/private
+
+### PUBLIC
+GET {{index}}
+
+### PRIVATE
+GET {{private}}
+
+### PUBLIC + ROBOT_HEADER correct
+GET {{index}}
+x-robot-password: beep
+
+### PRIVATE + ROBOT_HEADER correct
+GET {{private}}
+x-robot-password: beep
+
+### PUBLIC + ROBOT_HEADER incorrect
+GET {{index}}
+x-robot-password: beep_FAKE
+
+### PRIVATE + ROBOT_HEADER incorrect
+GET {{private}}
+x-robot-password: beep_FAKE
