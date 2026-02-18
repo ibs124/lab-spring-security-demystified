@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: Spring Security Demystified
+  security:
+    oauth2:
+      client:
+        registration:
+          gooogle:
+            client-id: ${google_client_id}
+            client-secret: ${google_client_secret}
