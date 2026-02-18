@@ -17,7 +17,7 @@ public class RobotFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
-        System.out.println(Constant.BODY_PUBLIC);
+        System.out.println(Constant.BODY_PUBLIC + RobotFilter.class.getName());
 
     }
 
