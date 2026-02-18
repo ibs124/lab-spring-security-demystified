@@ -10,9 +10,9 @@ public abstract class Constant {
 
     public static final String URL_PRIVATE = "/private";
 
-    public static final String BODY_PUBLIC = "Hello world";
+    public static final String BODY_PUBLIC = " Hello world ";
 
-    public static final String BODY_PRIVATE = "Private Page";
+    public static final String BODY_PRIVATE = " Welcome to the private page ";
 
     // Users
 
