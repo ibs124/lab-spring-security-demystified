@@ -131,7 +131,7 @@ complexity issues to the project.
 ## Authentication Provider
 [Content](#content)
 
-**Prerequisites**
+**Prerequisites** 
 In order to dive deep in this subject we must aggree upon some fundamental 
 characteristics of the Authentication interface which effectively represents either 
 
@@ -141,19 +141,19 @@ The **Authentication** object is the product that was produced after some authen
 decision was made by a given **Filter** and can effectively represent one of the 
 three states:
 
-- **Authentication request**
+- **Authentication request** 
 In this state the object consits of a bundle of data or credentials that need to be 
 validated in order to produce an authenticated entity. 
 
-- **Successful authentication response** 
+- **Successful authentication response**  
 In this state the **Authentication** is represented as an object that implements the
 interface. In addition the new object could contain additional properties.
 
-- **Failed authentication response**
+- **Failed authentication response** 
 In this state the **Authentication** is either **null** or is represented by an object 
 that implements the interface however its properties signal that authentiation has failed.
 
-**Example**
+**Example** 
 When logging in with a traditional form login with username and password the
 **Authentication** first represents a bundle of those credentials, if they are validated
 a **UsernamePasswordAuthenticationToken** is created which is an implementation of the
@@ -161,6 +161,67 @@ Authentication interface. This new token is then set in the **SecurityContext** 
 represents authenticated entity. If the credentials are not validated then the 
 **Authentication** would be represented as either **null** or other implementation that
 represents a non-authenticated entity.
+
+### Authentication Manager
+
+```java
+@FunctionalInterface
+public interface AuthenticationManager {
+	Authentication authenticate(
+        Authentication authentication) throws AuthenticationException;
+}
+```
+**Username and password example** 
+1. UsernamePasswordAuthenticationToken(Username, Password)
+2. AuthenticationManager # authenticate(UsernamePasswordAuthenticationToken)
+3. UsernamePasswordAuthenticationToken(UserDetails, Authorities)
+
+As we see in the first step the **Authentication** represents a request with credentials
+then the **AuthenticationManager** handles the request and produces an authenticated
+entity which is a richer object.
+
+### Provider Manager
+
+As we see **AuthenticationManager** is a very simple interface with a single method 
+responsible for processing the authentication request and **ProviderManager** is its 
+default and most common implementation. 
+
+When processing the request **ProviderManager** loops over a list of 
+**AuthenticationProvider** objects and decides which to call and delegate the request to 
+by calling  their **AuthenticationProvider#supports** method. 
+
+```java
+public interface AuthenticationProvider {
+	@Nullable Authentication authenticate(
+        Authentication authentication) throws AuthenticationException;
+
+	boolean supports(Class<?> authentication);
+}
+```
+
+ProviderManager --> [ AuthenticationProvider0..., AutenticationProviderN ]
+
+The first **AuthenticationProvider** that supports the **Authentication** is called and
+it serves the request further.
+
+### ProviderManager.parent
+```
+/AuthenticationManager # Parent
+    /ProviderManager # Child
+        /AuthenticationProvider...
+```
+Usually a **FilterChain** has a **ProviderManager** inside which in turn could have a 
+parent **AuthenticationManager**. This hierarchy is possible for example when we have 
+multiple **SecurityFilterChain** configured and they have common authentication
+mechanisms as well as specialized ones. In that context when an  **Authentication**
+request is recieved the **ProviderManager** of the **FilterChain** first checks if his
+parent **AuthenticationManager** could be able to serve the request. 
+In other words if he **Authentication** is part of the common strategy for authenticating 
+then the parent handles it otherwise the **AuthenticationProvider** porceeds.
+
+
+
+
 
 ## Configurer
 [Content](#content)
