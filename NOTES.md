@@ -219,9 +219,20 @@ parent **AuthenticationManager** could be able to serve the request.
 In other words if he **Authentication** is part of the common strategy for authenticating 
 then the parent handles it otherwise the **AuthenticationProvider** porceeds.
 
+### Provider Manager Autehntication Events
+When **ProviderManager** proceses the authentication request it publishes an **Event**,
+through an **EventPublisher**. The **Event** can be listened by an **EventListenr** 
+later.
 
-
-
+```java
+@Configuration
+public class Config {
+    @Bean
+    ApplicationListener<AuthenticationSuccessEvent> successListener() {
+        return event -> {...} 
+    }
+}
+```
 
 ## Configurer
 [Content](#content)
