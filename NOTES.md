@@ -56,15 +56,19 @@ as method arg in a spring managed bean (usually this is recommended).
 SecurityContextHolder it is safe because it is defined as thread local variable. 
 Never the less using dependency injection is always the safest choise and encouraged.
 
+```
 /SecurityContextHolder
     /SecurityContext
         /Authentication
             /Principal, Credentials, Authorities
+```
 
 ## Filter 
 [Content](#content)
 
+```
 Client -- [(Filter0) - (Filter1) - (Filter2) - (Servlet)] 
+```
 
 In the servlet architecture, or servlet containers (Tomcat, Jboss, Weblogic) we have
 the client initializing a request. The request based on the route is going to hit 
@@ -205,6 +209,7 @@ The first **AuthenticationProvider** that supports the **Authentication** is cal
 it serves the request further.
 
 ### ProviderManager.parent
+
 ```
 /AuthenticationManager # Parent
     /ProviderManager # Child
@@ -220,6 +225,7 @@ In other words if he **Authentication** is part of the common strategy for authe
 then the parent handles it otherwise the **AuthenticationProvider** porceeds.
 
 ### Provider Manager Autehntication Events
+
 When **ProviderManager** proceses the authentication request it publishes an **Event**,
 through an **EventPublisher**. The **Event** can be listened by an **EventListenr** 
 later.
@@ -233,6 +239,13 @@ public class Config {
     }
 }
 ```
+
+### Custom Authentication
+
+Usually when we want to perform custom authentication it is encouraged to:
+1. Implement custom **Authentication** if the rules are very specific.
+2. Implement **AuthenticationProvider** that supports our **Autehntication** or other.
+3. Register our **AuthenticationProvider** in the **SecurityFilterChain**.
 
 ## Configurer
 [Content](#content)
