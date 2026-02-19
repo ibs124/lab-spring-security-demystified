@@ -31,7 +31,7 @@ public class RobotFilter extends OncePerRequestFilter {
 
         var password = request.getHeader(HEADER);
 
-        if (password == null || !password.equals(PASSWORD)) {
+        if (password == null || !password.equals(PASSWORD_ROBOT)) {
             this.denyAuthentication(response);
             return;
         }
@@ -50,8 +50,8 @@ public class RobotFilter extends OncePerRequestFilter {
     private void denyAuthentication(HttpServletResponse response) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());
         response.setCharacterEncoding(Constant.UTF8);
-        response.setHeader(DENIED_HEADER, DENIED_HEADER_VALUE);
-        response.getWriter().println(DENIED_MESSAGE);
+        response.setHeader(HEADER_CONTENT_TYPE, HEADER_TEXT);
+        response.getWriter().println("Robot Authentication Denied");
     }
 
     private void authenticate() throws IOException, ServletException {

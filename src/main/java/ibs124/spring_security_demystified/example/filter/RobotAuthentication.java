@@ -13,7 +13,7 @@ public class RobotAuthentication implements Authentication {
 
     @Override
     public String getName() {
-        return USERNAME;
+        return USERNAME_ROBOT;
     }
 
     @Override
@@ -23,7 +23,7 @@ public class RobotAuthentication implements Authentication {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return AuthorityUtils.createAuthorityList(ROLE);
+        return AuthorityUtils.createAuthorityList(ROLE_ROBOT);
     }
 
     @Override
