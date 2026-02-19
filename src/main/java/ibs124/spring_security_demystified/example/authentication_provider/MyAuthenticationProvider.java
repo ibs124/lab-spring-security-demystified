@@ -9,7 +9,7 @@ import org.springframework.security.core.authority.AuthorityUtils;
 
 import ibs124.spring_security_demystified.core.Constant;
 
-public class AuthenticationProviderImpl implements AuthenticationProvider {
+public class MyAuthenticationProvider implements AuthenticationProvider {
 
     @Override
     public @Nullable Authentication authenticate(

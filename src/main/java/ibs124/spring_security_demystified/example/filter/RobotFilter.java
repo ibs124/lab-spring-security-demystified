@@ -1,6 +1,6 @@
 package ibs124.spring_security_demystified.example.filter;
 
-import static ibs124.spring_security_demystified.example.filter.Constant.*;
+import static ibs124.spring_security_demystified.example.filter.RobotConstant.*;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -16,7 +16,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-public class FilterImpl extends OncePerRequestFilter {
+public class RobotFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(
@@ -24,13 +24,11 @@ public class FilterImpl extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
-        // 0. Filter responsibility decision
         if (!this.isResponsibleFor(request)) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // 1. Authentiaction decision
         var password = request.getHeader(HEADER);
 
         if (password == null || !password.equals(PASSWORD)) {
@@ -40,7 +38,6 @@ public class FilterImpl extends OncePerRequestFilter {
 
         this.authenticate();
 
-        // 2. Call the filter chain
         filterChain.doFilter(request, response);
     }
 
@@ -60,7 +57,7 @@ public class FilterImpl extends OncePerRequestFilter {
     private void authenticate() throws IOException, ServletException {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
 
-        context.setAuthentication(new FilterAuthenticationImpl());
+        context.setAuthentication(new RobotAuthentication());
 
         SecurityContextHolder.setContext(context);
     }

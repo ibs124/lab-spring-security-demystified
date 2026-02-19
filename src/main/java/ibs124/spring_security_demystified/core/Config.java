@@ -15,9 +15,9 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import ibs124.spring_security_demystified.example.authentication_provider.AuthenticationProviderImpl;
-import ibs124.spring_security_demystified.example.authentication_provider.AuthenticationSuccessListenerImpl;
-import ibs124.spring_security_demystified.example.filter.FilterImpl;
+import ibs124.spring_security_demystified.example.authentication_provider.MyAuthenticationProvider;
+import ibs124.spring_security_demystified.example.authentication_provider.MyAuthenticationSuccessListener;
+import ibs124.spring_security_demystified.example.filter.RobotFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -31,8 +31,8 @@ public class Config {
                         .anyRequest().authenticated())
                 .formLogin(withDefaults())
                 .oauth2Login(withDefaults())
-                .addFilterBefore(new FilterImpl(), UsernamePasswordAuthenticationFilter.class)
-                .authenticationProvider(new AuthenticationProviderImpl())
+                .addFilterBefore(new RobotFilter(), UsernamePasswordAuthenticationFilter.class)
+                .authenticationProvider(new MyAuthenticationProvider())
                 .build();
     }
 
@@ -48,6 +48,6 @@ public class Config {
 
     @Bean
     ApplicationListener<AuthenticationSuccessEvent> successListener() {
-        return new AuthenticationSuccessListenerImpl();
+        return new MyAuthenticationSuccessListener();
     }
 }

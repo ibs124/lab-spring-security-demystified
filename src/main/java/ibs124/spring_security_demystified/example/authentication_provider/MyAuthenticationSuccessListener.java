@@ -6,7 +6,7 @@ import org.springframework.security.core.Authentication;
 
 import ibs124.spring_security_demystified.core.Utils;
 
-public class AuthenticationSuccessListenerImpl
+public class MyAuthenticationSuccessListener
         implements ApplicationListener<AuthenticationSuccessEvent> {
 
     @Override

@@ -1,6 +1,6 @@
 package ibs124.spring_security_demystified.example.filter;
 
-import static ibs124.spring_security_demystified.example.filter.Constant.*;
+import static ibs124.spring_security_demystified.example.filter.RobotConstant.*;
 
 import java.util.Collection;
 
@@ -9,7 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
 
-public class FilterAuthenticationImpl implements Authentication {
+public class RobotAuthentication implements Authentication {
 
     @Override
     public String getName() {
@@ -42,9 +42,8 @@ public class FilterAuthenticationImpl implements Authentication {
     }
 
     @Override
-    public void setAuthenticated(boolean isAuthenticated) throws IllegalArgumentException {
-        // Since isAuthenticated() is always true (otherwise this == null)
-        // this method body is empty
+    public void setAuthenticated(boolean isAuthenticated)
+            throws IllegalArgumentException {
     }
 
 }

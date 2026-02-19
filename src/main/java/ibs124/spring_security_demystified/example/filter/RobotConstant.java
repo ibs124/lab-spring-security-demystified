@@ -1,12 +1,12 @@
 package ibs124.spring_security_demystified.example.filter;
 
-abstract class Constant {
+abstract class RobotConstant {
 
     public static final String USERNAME = "robot";
 
     public static final String PASSWORD = "beep";
 
-    public static final String ROLE = Constant.ROLE + "ROLE_ROBOT";
+    public static final String ROLE = RobotConstant.ROLE + "ROLE_ROBOT";
 
     public static final String HEADER = "x-robot-password";
 
