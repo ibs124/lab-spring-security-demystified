@@ -4,6 +4,8 @@ public abstract class Constant {
 
     public static final String UTF8 = "utf-8";
 
+    public static final String MESSAGE_AUTH_SUCCESS = " Authentication Succes ";
+
     // URLs
 
     public static final String URL_MATCHER_ALL = "/**";

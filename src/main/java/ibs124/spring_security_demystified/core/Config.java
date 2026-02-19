@@ -3,8 +3,10 @@ package ibs124.spring_security_demystified.core;
 import static ibs124.spring_security_demystified.core.Constant.*;
 import static org.springframework.security.config.Customizer.withDefaults;
 
+import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -14,6 +16,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import ibs124.spring_security_demystified.example.authentication_provider.AuthenticationProviderImpl;
+import ibs124.spring_security_demystified.example.authentication_provider.AuthenticationSuccessListenerImpl;
 import ibs124.spring_security_demystified.example.filter.FilterImpl;
 
 @Configuration
@@ -41,5 +44,10 @@ public class Config {
                         .password(PASSWORD)
                         .authorities(ROLE_USER)
                         .build());
+    }
+
+    @Bean
+    ApplicationListener<AuthenticationSuccessEvent> successListener() {
+        return new AuthenticationSuccessListenerImpl();
     }
 }
