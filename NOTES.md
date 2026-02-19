@@ -131,6 +131,37 @@ complexity issues to the project.
 ## Authentication Provider
 [Content](#content)
 
+**Prerequisites**
+In order to dive deep in this subject we must aggree upon some fundamental 
+characteristics of the Authentication interface which effectively represents either 
+
+### Authentication 
+
+The **Authentication** object is the product that was produced after some authentication
+decision was made by a given **Filter** and can effectively represent one of the 
+three states:
+
+- **Authentication request**
+In this state the object consits of a bundle of data or credentials that need to be 
+validated in order to produce an authenticated entity. 
+
+- **Successful authentication response** 
+In this state the **Authentication** is represented as an object that implements the
+interface. In addition the new object could contain additional properties.
+
+- **Failed authentication response**
+In this state the **Authentication** is either **null** or is represented by an object 
+that implements the interface however its properties signal that authentiation has failed.
+
+**Example**
+When logging in with a traditional form login with username and password the
+**Authentication** first represents a bundle of those credentials, if they are validated
+a **UsernamePasswordAuthenticationToken** is created which is an implementation of the
+Authentication interface. This new token is then set in the **SecurityContext** and now 
+represents authenticated entity. If the credentials are not validated then the 
+**Authentication** would be represented as either **null** or other implementation that
+represents a non-authenticated entity.
+
 ## Configurer
 [Content](#content)
 
