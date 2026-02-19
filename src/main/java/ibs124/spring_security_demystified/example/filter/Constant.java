@@ -1,8 +1,6 @@
 package ibs124.spring_security_demystified.example.filter;
 
-import ibs124.spring_security_demystified.core.Constant;
-
-abstract class FilterEnv {
+abstract class Constant {
 
     public static final String USERNAME = "robot";
 

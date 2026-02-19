@@ -1,6 +1,6 @@
 package ibs124.spring_security_demystified.example.filter;
 
-import static ibs124.spring_security_demystified.example.filter.FilterEnv.*;
+import static ibs124.spring_security_demystified.example.filter.Constant.*;
 
 import java.io.IOException;
 import java.util.Collections;
