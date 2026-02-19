@@ -2,24 +2,16 @@
 
 @private={{public}}/private
 
-### public
+### Public
 GET {{public}}
 
-### private
+### Private
 GET {{private}}
 
-### public + robot_header correct
-GET {{public}}
-x-robot-password: beep
-
-### private + robot_header correct
+### Robot header correct
 GET {{private}}
 x-robot-password: beep
 
-### public + robot_header incorrect
-GET {{public}}
-x-robot-password: beep_FAKE
-
-### private + robot_header incorrect
+### Robot header incorrect
 GET {{private}}
 x-robot-password: beep_FAKE

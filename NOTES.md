@@ -92,6 +92,12 @@ In both servlet and spring concepts of filter chains the requests goes through t
 filters and then the response does the same in the opposite direction. In both 
 directions filters can be configured to execute logic.
 
+[Chain of responsibility](https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern)
+
+Instead of looping over each filter the filter chain rather follows the chain of
+responsibility pattern where each filter either handles or paseses the request untill
+the request is served or all filters are discovered.
+
 Spring Security Filters usually behave in the following manner in 3 phases
 
 ```java
@@ -107,12 +113,20 @@ public void doFilter(
     // served so that the identity of the user is protected for the next req
 }
 ```
+Filters in the context of Spring Security behave in the same manner. They usually 
+protect against exploits by processing the request and making an authenticaiton decision.
+The point of the filter is to authenticate or verify the request against given 
+requirements in order to protect against the exploit. Almost all filters behave like this:
 
-[Chain of responsibility](https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern)
+1. Check weather the filter is responsible for proressing authentication.
+2. Make authentication decision and produce a result.
+3. Call the filter chain.
 
-Instead of looping over each filter the filter chain rather follows the chain of
-responsibility pattern where each filter either handles or paseses the request untill
-the request is served or all filters are discovered.
+The usual goal of the filter as we said is to protect against given exploit. If the 
+developer is educated about the exploit and has reasonable strategy for protection then
+implementing a filter is encouraged, on the other hand if the exploit is not known the 
+effect of filter implementation is not only less benefitial it also adds pefromance and
+complexity issues to the project.
 
 ## Authentication Provider
 [Content](#content)
