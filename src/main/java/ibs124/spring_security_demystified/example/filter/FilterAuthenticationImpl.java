@@ -1,6 +1,6 @@
-package ibs124.spring_security_demystified.filter;
+package ibs124.spring_security_demystified.example.filter;
 
-import static ibs124.spring_security_demystified.filter.RobotConstant.*;
+import static ibs124.spring_security_demystified.example.filter.FilterEnv.*;
 
 import java.util.Collection;
 
@@ -9,11 +9,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
 
-public class RobotAuthentication implements Authentication {
+public class FilterAuthenticationImpl implements Authentication {
 
     @Override
     public String getName() {
-        return ROBOT_NAME;
+        return USERNAME;
     }
 
     @Override
@@ -23,7 +23,7 @@ public class RobotAuthentication implements Authentication {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return AuthorityUtils.createAuthorityList(ROBOT_ROLE);
+        return AuthorityUtils.createAuthorityList(ROLE);
     }
 
     @Override

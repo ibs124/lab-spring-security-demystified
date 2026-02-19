@@ -1,6 +1,6 @@
-package ibs124.spring_security_demystified.filter;
+package ibs124.spring_security_demystified.example.filter;
 
-import static ibs124.spring_security_demystified.filter.RobotConstant.*;
+import static ibs124.spring_security_demystified.example.filter.FilterEnv.*;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -16,7 +16,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-public class RobotFilter extends OncePerRequestFilter {
+public class FilterImpl extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(
@@ -31,9 +31,9 @@ public class RobotFilter extends OncePerRequestFilter {
         }
 
         // 1. Authentiaction decision
-        var password = request.getHeader(ROBOT_HEADER);
+        var password = request.getHeader(HEADER);
 
-        if (password == null || !password.equals(ROBOT_PASSWORD)) {
+        if (password == null || !password.equals(PASSWORD)) {
             this.denyAuthentication(response);
             return;
         }
@@ -47,20 +47,20 @@ public class RobotFilter extends OncePerRequestFilter {
     private boolean isResponsibleFor(HttpServletRequest request) {
         return Collections
                 .list(request.getHeaderNames())
-                .contains(ROBOT_HEADER);
+                .contains(HEADER);
     }
 
     private void denyAuthentication(HttpServletResponse response) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());
         response.setCharacterEncoding(Constant.UTF8);
-        response.setHeader(ROBOT_DENIED_HEADER, ROBOT_DENIED_HEADER_VALUE);
-        response.getWriter().println(ROBOT_DENIED_MESSAGE);
+        response.setHeader(DENIED_HEADER, DENIED_HEADER_VALUE);
+        response.getWriter().println(DENIED_MESSAGE);
     }
 
     private void authenticate() throws IOException, ServletException {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
 
-        context.setAuthentication(new RobotAuthentication());
+        context.setAuthentication(new FilterAuthenticationImpl());
 
         SecurityContextHolder.setContext(context);
     }

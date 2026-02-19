@@ -13,7 +13,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import ibs124.spring_security_demystified.filter.RobotFilter;
+import ibs124.spring_security_demystified.example.filter.FilterImpl;
 
 @Configuration
 @EnableWebSecurity
@@ -27,7 +27,7 @@ public class Config {
                         .anyRequest().authenticated())
                 .formLogin(withDefaults())
                 .oauth2Login(withDefaults())
-                .addFilterBefore(new RobotFilter(), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new FilterImpl(), UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
