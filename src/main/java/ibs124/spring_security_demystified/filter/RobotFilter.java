@@ -1,6 +1,6 @@
-package ibs124.spring_security_demystified.robot;
+package ibs124.spring_security_demystified.filter;
 
-import static ibs124.spring_security_demystified.robot.RobotConstant.*;
+import static ibs124.spring_security_demystified.filter.RobotConstant.*;
 
 import java.io.IOException;
 import java.util.Collections;

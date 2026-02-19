@@ -13,7 +13,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import ibs124.spring_security_demystified.robot.RobotFilter;
+import ibs124.spring_security_demystified.filter.RobotFilter;
 
 @Configuration
 @EnableWebSecurity
