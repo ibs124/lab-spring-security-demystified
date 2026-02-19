@@ -14,6 +14,9 @@ public abstract class Utils {
                 .map(OidcUser.class::cast)
                 .map(OidcUser::getEmail)
                 .orElseGet(auth::getName);
+    }
 
+    public static String getType(Object object) {
+        return object.getClass().getName();
     }
 }
