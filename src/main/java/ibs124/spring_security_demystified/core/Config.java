@@ -16,7 +16,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import ibs124.spring_security_demystified.example.authentication_provider.MyAuthenticationProvider;
-import ibs124.spring_security_demystified.example.authentication_provider.MyAuthenticationSuccessListener;
+import ibs124.spring_security_demystified.example.event.MyAuthenticationSuccessListener;
 import ibs124.spring_security_demystified.example.filter.RobotFilter;
 
 @Configuration

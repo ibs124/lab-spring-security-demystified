@@ -1,4 +1,4 @@
-package ibs124.spring_security_demystified.example.authentication_provider;
+package ibs124.spring_security_demystified.example.event;
 
 import org.springframework.context.ApplicationListener;
 import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
