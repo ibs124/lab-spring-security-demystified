@@ -1,17 +1,27 @@
-@public=http://localhost:8080
+@index=http://localhost:8080
+@login={{index}}/login
+@logout={{index}}/logout
+@private={{index}}/private
 
-@private={{public}}/private
+### Logout
+POST {{logout}}
 
-### Public
-GET {{public}}
+### Test public route
+GET {{index}}
 
-### Private
+### Test private route
 GET {{private}}
 
-### Robot header correct
+### Test Filter example correct
 GET {{private}}
 x-robot-password: beep
 
-### Robot header incorrect
+### Test Filter example incorrect
 GET {{private}}
 x-robot-password: beep_FAKE
+
+### Test AuthenticationProvider example correct
+POST {{login}} 
+Content-Type: application/x-www-form-urlencoded
+
+username=admin&password=_FAKE

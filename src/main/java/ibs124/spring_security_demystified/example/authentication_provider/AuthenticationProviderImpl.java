@@ -1,7 +1,5 @@
 package ibs124.spring_security_demystified.example.authentication_provider;
 
-import static ibs124.spring_security_demystified.example.authentication_provider.Constant.*;
-
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,8 +17,12 @@ public class AuthenticationProviderImpl implements AuthenticationProvider {
 
         String usernameRequest = authentication.getName();
 
-        if (usernameRequest.equals(USERNAME)) {
-            return this.authenticateByUsername(usernameRequest);
+        if (usernameRequest.equals(Constant.USERNAME_ADMIN)) {
+            return UsernamePasswordAuthenticationToken
+                    .authenticated(
+                            usernameRequest,
+                            null,
+                            AuthorityUtils.createAuthorityList(Constant.ROLE_ADMIN));
         }
         return null;
     }
@@ -29,14 +31,6 @@ public class AuthenticationProviderImpl implements AuthenticationProvider {
     public boolean supports(Class<?> authentication) {
         return UsernamePasswordAuthenticationToken.class
                 .isAssignableFrom(authentication);
-    }
-
-    private UsernamePasswordAuthenticationToken authenticateByUsername(String usernmae) {
-        return UsernamePasswordAuthenticationToken
-                .authenticated(
-                        usernmae,
-                        null,
-                        AuthorityUtils.createAuthorityList(Constant.ROLE_ADMIN));
     }
 
 }
