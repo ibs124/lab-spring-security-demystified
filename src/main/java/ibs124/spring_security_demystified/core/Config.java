@@ -13,6 +13,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import ibs124.spring_security_demystified.example.authentication_provider.AuthenticationProviderImpl;
 import ibs124.spring_security_demystified.example.filter.FilterImpl;
 
 @Configuration
@@ -28,6 +29,7 @@ public class Config {
                 .formLogin(withDefaults())
                 .oauth2Login(withDefaults())
                 .addFilterBefore(new FilterImpl(), UsernamePasswordAuthenticationFilter.class)
+                .authenticationProvider(new AuthenticationProviderImpl())
                 .build();
     }
 
