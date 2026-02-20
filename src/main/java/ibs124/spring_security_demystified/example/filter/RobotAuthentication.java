@@ -1,7 +1,5 @@
 package ibs124.spring_security_demystified.example.filter;
 
-import static ibs124.spring_security_demystified.example.filter.RobotConstant.*;
-
 import java.util.Collection;
 import java.util.Collections;
 
@@ -9,6 +7,8 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
+
+import ibs124.spring_security_demystified.core.Constant;
 
 public class RobotAuthentication implements Authentication {
 
@@ -35,13 +35,13 @@ public class RobotAuthentication implements Authentication {
     public static RobotAuthentication authenticated(String password) {
         return new RobotAuthentication(
                 true,
-                AuthorityUtils.createAuthorityList(RobotConstant.ROLE_ROBOT),
+                AuthorityUtils.createAuthorityList(Constant.ROBOT_ROLE),
                 null);
     }
 
     @Override
     public String getName() {
-        return USERNAME_ROBOT;
+        return Constant.ROBOT_USERNAME;
     }
 
     @Override

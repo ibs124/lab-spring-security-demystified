@@ -4,6 +4,10 @@ public abstract class Constant {
 
     public static final String UTF8 = "utf-8";
 
+    public static final String HEADER_CONTENT_TYPE = "Content-type";
+
+    public static final String HEADER_CONTENT_TYPE_TEXT = "text/plain;charset=utf-8";
+
     public static final String MESSAGE_AUTH_SUCCESS = " Authentication Succes ";
 
     // URLs
@@ -31,5 +35,16 @@ public abstract class Constant {
     public static final String USERNAME_ADMIN = "admin";
 
     public static final String USERNAME_USER = "user";
+
+    // Robot
+    public static final String ROBOT_USERNAME = "robot";
+
+    public static final String ROBOT_PASSWORD = "beep";
+
+    public static final String ROBOT_ROLE = ROLE + "ROBOT";
+
+    public static final String ROBOT_HEADER = "x-robot-password";
+
+    public static final String ROBOT_DENIED = "\nRobot Authentication Denied\n";
 
 }

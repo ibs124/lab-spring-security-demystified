@@ -1,7 +1,5 @@
 package ibs124.spring_security_demystified.example.filter;
 
-import static ibs124.spring_security_demystified.example.filter.RobotConstant.*;
-
 import java.io.IOException;
 import java.util.Collections;
 
@@ -29,9 +27,9 @@ public class RobotFilter extends OncePerRequestFilter {
             return;
         }
 
-        var password = request.getHeader(HEADER_ROBOT);
+        var password = request.getHeader(Constant.ROBOT_HEADER);
 
-        if (password == null || !password.equals(PASSWORD_ROBOT)) {
+        if (password == null || !password.equals(Constant.ROBOT_PASSWORD)) {
             this.denyAuthentication(response);
             return;
         }
@@ -44,20 +42,20 @@ public class RobotFilter extends OncePerRequestFilter {
     private boolean isResponsibleFor(HttpServletRequest request) {
         return Collections
                 .list(request.getHeaderNames())
-                .contains(HEADER_ROBOT);
+                .contains(Constant.ROBOT_HEADER);
     }
 
     private void denyAuthentication(HttpServletResponse response) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());
         response.setCharacterEncoding(Constant.UTF8);
-        response.setHeader(HEADER_CONTENT_TYPE, HEADER_VALUE_TEXT);
-        response.getWriter().println("Robot Authentication Denied");
+        response.setHeader(Constant.HEADER_CONTENT_TYPE, Constant.HEADER_CONTENT_TYPE_TEXT);
+        response.getWriter().println(Constant.ROBOT_DENIED);
     }
 
     private void authenticate() throws IOException, ServletException {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
 
-        context.setAuthentication(RobotAuthentication.authenticated(PASSWORD_ROBOT));
+        context.setAuthentication(RobotAuthentication.authenticated(Constant.ROBOT_PASSWORD));
 
         SecurityContextHolder.setContext(context);
     }
