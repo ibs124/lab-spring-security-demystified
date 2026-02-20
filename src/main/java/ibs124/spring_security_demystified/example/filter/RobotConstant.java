@@ -8,10 +8,10 @@ public abstract class RobotConstant {
 
     public static final String ROLE_ROBOT = RobotConstant.ROLE_ROBOT + "ROLE_ROBOT";
 
-    public static final String HEADER = "x-robot-password";
+    public static final String HEADER_ROBOT = "x-robot-password";
 
     public static final String HEADER_CONTENT_TYPE = "Content-type";
 
-    public static final String HEADER_TEXT = "text/plain;charset=utf-8";
+    public static final String HEADER_VALUE_TEXT = "text/plain;charset=utf-8";
 
 }
