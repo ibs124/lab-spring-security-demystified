@@ -6,6 +6,8 @@ import static org.springframework.security.config.Customizer.withDefaults;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationEventPublisher;
+import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -16,24 +18,46 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import ibs124.spring_security_demystified.example.authentication_provider.MyAuthenticationProvider;
+import ibs124.spring_security_demystified.example.authentication_provider.RobotAuthenticationProvider;
+import ibs124.spring_security_demystified.example.authentication_provider.RobotFilterV2;
 import ibs124.spring_security_demystified.example.event.MyAuthenticationSuccessListener;
-import ibs124.spring_security_demystified.example.filter.RobotFilter;
 
 @Configuration
 @EnableWebSecurity
 public class Config {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity httpSecurity,
+            RobotFilterV2 robotFilterV2) {
+
         return httpSecurity
                 .authorizeHttpRequests(x -> x
                         .requestMatchers(URL_PUBLIC).permitAll()
                         .anyRequest().authenticated())
+
                 .formLogin(withDefaults())
+
                 .oauth2Login(withDefaults())
-                .addFilterBefore(new RobotFilter(), UsernamePasswordAuthenticationFilter.class)
+
+                // .addFilterBefore(
+                // new RobotFilter(), UsernamePasswordAuthenticationFilter.class)
+
+                .addFilterBefore(
+                        robotFilterV2, UsernamePasswordAuthenticationFilter.class)
+
                 .authenticationProvider(new MyAuthenticationProvider())
+
                 .build();
+    }
+
+    @Bean
+    RobotFilterV2 robotFilterV2(AuthenticationEventPublisher publisher) {
+        RobotAuthenticationProvider authProvider = new RobotAuthenticationProvider();
+        ProviderManager providerManager = new ProviderManager(authProvider);
+        providerManager.setAuthenticationEventPublisher(publisher);
+        RobotFilterV2 robotFilterV2 = new RobotFilterV2(providerManager);
+        return robotFilterV2;
     }
 
     @Bean
@@ -50,4 +74,5 @@ public class Config {
     ApplicationListener<AuthenticationSuccessEvent> successListener() {
         return new MyAuthenticationSuccessListener();
     }
+
 }
