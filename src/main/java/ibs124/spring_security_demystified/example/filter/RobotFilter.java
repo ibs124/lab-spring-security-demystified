@@ -1,13 +1,14 @@
 package ibs124.spring_security_demystified.example.filter;
 
 import static ibs124.spring_security_demystified.core.Constant.ROBOT_HEADER;
-import static ibs124.spring_security_demystified.core.Constant.ROBOT_PASSWORD;
+import static ibs124.spring_security_demystified.core.Constant.ROBOT_PASSWORDS;
 import static ibs124.spring_security_demystified.core.Constant.UTF8;
 import static ibs124.spring_security_demystified.core.Constant.HEADER_CONTENT_TYPE;
 import static ibs124.spring_security_demystified.core.Constant.HEADER_CONTENT_TYPE_TEXT;
 import static ibs124.spring_security_demystified.core.Constant.ROBOT_DENIED;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Collections;
 
 import org.springframework.http.HttpStatus;
@@ -40,7 +41,7 @@ public class RobotFilter extends OncePerRequestFilter {
         String password = request.getHeader(ROBOT_HEADER);
 
         boolean passwordIsValid = password != null
-                && password.equals(ROBOT_PASSWORD);
+                && Arrays.asList(ROBOT_PASSWORDS).contains(password);
 
         if (passwordIsValid) {
             SecurityContext context = SecurityContextHolder.createEmptyContext();

@@ -39,7 +39,7 @@ public abstract class Constant {
     // Robot
     public static final String ROBOT_USERNAME = "robot";
 
-    public static final String ROBOT_PASSWORD = "beep";
+    public static final String[] ROBOT_PASSWORDS = { "beep", "boop" };
 
     public static final String ROBOT_ROLE = ROLE + "ROBOT";
 

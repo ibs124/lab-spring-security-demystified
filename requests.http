@@ -16,9 +16,13 @@ GET {{private}}
 GET {{private}}
 x-robot-password: beep
 
+### Test Filter example correct
+GET {{private}}
+x-robot-password: boop
+
 ### Test Filter example incorrect
 GET {{private}}
-x-robot-password: beep_FAKE
+x-robot-password: FAKE
 
 ### Test AuthenticationProvider example correct
 POST {{login}} 
