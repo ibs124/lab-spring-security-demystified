@@ -47,4 +47,10 @@ public abstract class Constant {
 
     public static final String ROBOT_DENIED = "\nRobot Authentication Denied\n";
 
+    // Oauth2
+    public static final int OAUTH2_RATE = 2;
+
+    public static final String OAUTH2_RATE_ERROR_MESSAGE = "Oauth2 login locked for "
+    + OAUTH2_RATE + " minutes after successful login";
+
 }

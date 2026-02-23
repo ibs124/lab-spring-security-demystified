@@ -11,6 +11,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 
+import ibs124.spring_security_demystified.core.Constant;
+
 public class RateLimitOauth2AuthenticationProvider implements AuthenticationProvider {
 
     private final AuthenticationProvider delegate;
@@ -31,7 +33,7 @@ public class RateLimitOauth2AuthenticationProvider implements AuthenticationProv
             return parentAuth;
         }
 
-        throw new BadCredentialsException(null);
+        throw new BadCredentialsException(Constant.OAUTH2_RATE_ERROR_MESSAGE);
     }
 
     @Override
@@ -49,7 +51,8 @@ public class RateLimitOauth2AuthenticationProvider implements AuthenticationProv
         cache.put(name, now);
 
         return previousAuthTime == null
-                || previousAuthTime.plus(Duration.ofMinutes(2)).isBefore(now);
+                || previousAuthTime
+                        .plus(Duration.ofMinutes(Constant.OAUTH2_RATE)).isBefore(now);
 
     }
 }
