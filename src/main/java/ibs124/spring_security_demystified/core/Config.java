@@ -7,8 +7,10 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationEventPublisher;
+import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
+import org.springframework.security.config.ObjectPostProcessor;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -17,6 +19,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 import ibs124.spring_security_demystified.example.authentication_provider.MyAuthenticationProvider;
+import ibs124.spring_security_demystified.example.authentication_provider.RateLimitOauth2AuthenticationProvider;
 import ibs124.spring_security_demystified.example.authentication_provider.RobotAuthenticationProvider;
 import ibs124.spring_security_demystified.example.authentication_provider.RobotFilterV2;
 import ibs124.spring_security_demystified.example.configurer.RobotConfigurer;
@@ -38,13 +41,17 @@ public class Config {
 
                 .formLogin(withDefaults())
 
-                .oauth2Login(withDefaults())
+                .oauth2Login(configurer -> configurer.withObjectPostProcessor(
+                        new ObjectPostProcessor<AuthenticationProvider>() {
+                            @Override
+                            public <O extends AuthenticationProvider> O postProcess(
+                                    O object) {
+                                return (O) new RateLimitOauth2AuthenticationProvider(object);
+                            }
+                        }))
 
-                // .addFilterBefore(
-                // new RobotFilter(), UsernamePasswordAuthenticationFilter.class)
-
-                // .addFilterBefore(
-                //         robotFilterV2, UsernamePasswordAuthenticationFilter.class)
+                // Instead of .addFilterBefore(robotFilterV2,
+                // UsernamePasswordAuthenticationFilter.class)
                 .with(new RobotConfigurer())
 
                 .authenticationProvider(new MyAuthenticationProvider())

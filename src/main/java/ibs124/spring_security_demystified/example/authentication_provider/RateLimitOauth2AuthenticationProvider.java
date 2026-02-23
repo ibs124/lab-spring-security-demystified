@@ -29,6 +29,10 @@ public class RateLimitOauth2AuthenticationProvider implements AuthenticationProv
 
         Authentication parentAuth = delegate.authenticate(authentication);
 
+        if (parentAuth == null) {
+            return null;
+        }
+
         if (this.updateCache(parentAuth)) {
             return parentAuth;
         }
