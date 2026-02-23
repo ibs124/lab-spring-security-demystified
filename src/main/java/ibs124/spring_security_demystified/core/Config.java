@@ -35,6 +35,8 @@ public class Config {
             RobotFilterV2 robotFilterV2) {
 
         return httpSecurity
+                .authenticationProvider(new MyAuthenticationProvider())
+
                 .authorizeHttpRequests(x -> x
                         .requestMatchers(URL_PUBLIC).permitAll()
                         .anyRequest().authenticated())
@@ -53,8 +55,6 @@ public class Config {
                 // Instead of .addFilterBefore(robotFilterV2,
                 // UsernamePasswordAuthenticationFilter.class)
                 .with(new RobotConfigurer())
-
-                .authenticationProvider(new MyAuthenticationProvider())
 
                 .build();
     }
