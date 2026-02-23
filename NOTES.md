@@ -247,6 +247,59 @@ Usually when we want to perform custom authentication it is encouraged to:
 2. Implement **AuthenticationProvider** that supports our **Autehntication** or other.
 3. Register our **AuthenticationProvider** in the **SecurityFilterChain**.
 
+The **Authentication Decision** which would produce the **Authentication Result** takes 
+place in the **AuthenticationProvider** object. Usually there is one **ProviderManager** 
+in the **SecurityFilterChain** which deleggates the **Authentication** to the 
+first **AuthenticationProvider** that supports that type of **authentication**.
+
+```
+HttpServletRequest -> Filter -> Authentication -> ProviderManager -> Authenticaiton
+                                                     |
+                                                     |
+             [ProviderManager0, ProviderManager1, ...ProviderManagerN]
+```
+
+The **HttpServletRequest** goes through the **SecurityFilterChain** where each 
+**Filter** decides weather to handle or pass it. The **Filter** that decides to handle
+the request transforms it into **Authentication** object which at this point represents
+an **Authentication Request** and contains the data that needs to be validated.
+
+The filter calls the **ProviderManager** which in turn calls all available 
+**AuthenticationProvider** objects. If **AuthenticationProvider** is found that supports
+the **Authentiocation** type that provider processes the request, validates the data and
+returns a new **Authentication** object from the same type which now represents the 
+product of  either successfull or failed authentication. This product is consumed by the 
+rest of the components (loggers, event publishers, cachers, other).
+
+When customizing spring security we ususally create a pair of **Authentication** and its
+**AuthenticationProvider** and we configure the **AuthenticationProvider** in the 
+security filter chain. If our case demands it we might as well implement a **Filter** 
+as well which is less desired but still it could be advantageous in some cases. 
+
+```java
+@Bean SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) {
+
+    return httpSecurity
+            .authenticationProvider(new MyAuthenticationProvider())
+
+            .authorizeHttpRequests(...)
+
+            .httpBasic(Customizer.withDefaults()) 
+            .formLogin(Customizer.withDefaults())
+            .oauth2Login(Customizer.withDefaults())
+            .build();
+}
+```
+The order in which we configure our filters determines which filters have priority. In 
+the example above **.httpBasic()** filter is configured above **.formLogin()** meaning 
+that if a request comes that could be handleed by both of them, then the 
+**.httpBasic()** filter would handle it as it is configured first.
+
+Usually **.authenticationProvider()** calls should be listed above on the top since they
+are called by **Filter** objects anyways. Filters must be carefully assmebled since the
+order decides which would handle the request in a case of conflict between filters.
+
+
 ## Configurer
 [Content](#content)
 
