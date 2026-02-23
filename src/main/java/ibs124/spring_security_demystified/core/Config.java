@@ -19,7 +19,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import ibs124.spring_security_demystified.example.authentication_provider.MyAuthenticationProvider;
 import ibs124.spring_security_demystified.example.authentication_provider.RobotAuthenticationProvider;
 import ibs124.spring_security_demystified.example.authentication_provider.RobotFilterV2;
-import ibs124.spring_security_demystified.example.configurer.RobotLoginConfigurer;
+import ibs124.spring_security_demystified.example.configurer.RobotConfigurer;
 import ibs124.spring_security_demystified.example.event.MyAuthenticationSuccessListener;
 
 @Configuration
@@ -45,7 +45,7 @@ public class Config {
 
                 // .addFilterBefore(
                 //         robotFilterV2, UsernamePasswordAuthenticationFilter.class)
-                .with(new RobotLoginConfigurer())
+                .with(new RobotConfigurer())
 
                 .authenticationProvider(new MyAuthenticationProvider())
 

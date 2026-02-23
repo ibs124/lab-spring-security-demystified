@@ -299,9 +299,59 @@ Usually **.authenticationProvider()** calls should be listed above on the top si
 are called by **Filter** objects anyways. Filters must be carefully assmebled since the
 order decides which would handle the request in a case of conflict between filters.
 
-
 ## Configurer
 [Content](#content)
+
+```java
+public interface SecurityBuilder<O> { O build(); }
+
+// Allows for configuring a SecurityBuilder. All SecurityConfigurer first have their init 
+// method invoked. After all init methods of all configurers have been invoked, then all
+// configurers are invoked with their configure method.
+public interface SecurityConfigurer<O, B extends SecurityBuilder<O>> {
+
+// Initialize the SecurityBuilder. Here only shared state should be created and modified, 
+// but not properties on the SecurityBuilder used for building the object. This ensures 
+// that the configure method uses the correct shared objects when building. 
+// Configurers should be applied here.
+	void init(B builder);
+
+// Configure the SecurityBuilder by setting the necessary properties on it.
+	void configure(B builder);
+}
+```
+Configurers are components that we use in order to configure our custom **Filter**, 
+**AutenticationProvider** or any other custom logic inside a single bean and then simply
+apply those configurations and objects to the **SecurityFilterChain**.
+
+```java
+public class RobotConfigurer extends
+        AbstractHttpConfigurer<RobotConfigurer, HttpSecurity> {
+
+    @Override
+    public void init(HttpSecurity http) {
+        http.authenticationProvider(new RobotAuthenticationProvider());
+    }
+
+    @Override
+    public void configure(HttpSecurity http) {
+        AuthenticationManager authManager = http
+                .getSharedObject(AuthenticationManager.class);
+
+        RobotFilterV2 robotFilterV2 = new RobotFilterV2(authManager);
+
+        http.addFilterBefore(
+                robotFilterV2, UsernamePasswordAuthenticationFilter.class);
+    }
+}
+
+@Bean SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) {
+    return httpSecurity
+            // Authentication providers, authorization filter, other filters...
+            .with(new RobotLoginConfigurer())
+            .build();
+}
+```
 
 ## Spring Boot Auto Configuration
 [Content](#content)
